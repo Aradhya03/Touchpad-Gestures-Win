@@ -87,6 +87,11 @@ export default class TouchpadGesturesExtension extends Extension {
             this._watchdogId = null;
         }
 
+        if (this._altTabResetId) {
+            GLib.source_remove(this._altTabResetId);
+            this._altTabResetId = null;
+        }
+
         Main.layoutManager.disconnectObject(this);
         Main.overview.disconnectObject(this);
 
@@ -102,6 +107,7 @@ export default class TouchpadGesturesExtension extends Extension {
         this._kb = null;
         this._settings = null;
         this._volumeControl = null;
+        this._altTabWindows = null;
     }
 
     _disableBuiltinTrackers() {
