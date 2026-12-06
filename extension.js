@@ -518,6 +518,8 @@ export default class TouchpadGesturesExtension extends Extension {
 
             stream.volume = newVol;
             stream.push_volume();
+            if (delta > 0 && newVol > 0 && stream.is_muted)
+                stream.change_is_muted(false);
 
             const now = GLib.get_monotonic_time() / 1000;
             if (now - this._lastOsdTime > OSD_THROTTLE_MS) {
